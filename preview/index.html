@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example Theme — HestiaNG preview</title>
+<meta name="description" content="Local preview harness for the generic HestiaNG example theme (light and dark).">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<!--
+  Preview harness for themes/example.css + themes/example-dark.css.
+
+  preview.css stands in for default.min.css (always loaded first in
+  the real panel). The theme file is then fetched and injected by
+  preview.js, which does the two things the hestiacp theme bundler
+  (lightningcss) would do at build time:
+    1. drops the @import of ../media_queries (there is no such file
+       in this repo — it lives in hestiacp), and
+    2. expands the --viewport-small/medium/large custom media
+       queries into plain min-width queries.
+  Everything else — variables, nesting, color-mix — is the theme
+  file exactly as shipped. Edit themes/*.css and reload.
+-->
+<link rel="stylesheet" href="preview.css">
+<style id="theme"></style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <span class="top-bar-logo"><img src="../assets/logo.svg" alt="YOUR LOGO placeholder"></span>
+    <span class="top-bar-usage"><span class="top-bar-usage-inner">Disk 42% · Bandwidth 18%</span></span>
+    <nav class="top-bar-menu" aria-label="Account">
+      <a class="top-bar-menu-link" href="#dashboard">admin</a>
+      <a class="top-bar-menu-link top-bar-hide-small" href="#list">Notifications</a>
+      <a class="top-bar-menu-link top-bar-menu-link-logout" href="#login">Log out</a>
+    </nav>
+  </div>
+</header>
+
+<div class="app-header">
+  <main class="container">
+
+    <div class="preview-toggle" role="group" aria-label="Preview theme">
+      <strong>Preview theme:</strong>
+      <button type="button" class="button button-secondary" data-theme-choice="example">Example (light)</button>
+      <button type="button" class="button button-secondary" data-theme-choice="example-dark">Example Dark</button>
+      <button type="button" class="button button-secondary" data-theme-choice="none">No theme (base only)</button>
+      <span class="spacer"></span>
+      <span>Loaded: <code id="theme-name">…</code></span>
+    </div>
+
+    <nav class="main-menu" aria-label="Sections">
+      <ul class="main-menu-list">
+        <li><a class="main-menu-item-link active" href="#dashboard">
+          <span class="main-menu-item-label"><span class="icon-dot icon-blue"></span>WEB</span>
+          <span class="main-menu-stats">3 domains</span></a></li>
+        <li><a class="main-menu-item-link" href="#list">
+          <span class="main-menu-item-label"><span class="icon-dot icon-teal"></span>DNS</span>
+          <span class="main-menu-stats">3 zones</span></a></li>
+        <li><a class="main-menu-item-link" href="#list">
+          <span class="main-menu-item-label"><span class="icon-dot icon-purple"></span>MAIL</span>
+          <span class="main-menu-stats">7 accounts</span></a></li>
+        <li><a class="main-menu-item-link" href="#list">
+          <span class="main-menu-item-label"><span class="icon-dot icon-orange"></span>DB</span>
+          <span class="main-menu-stats">2 databases</span></a></li>
+        <li><a class="main-menu-item-link" href="#forms">
+          <span class="main-menu-item-label"><span class="icon-dot icon-green"></span>CRON</span>
+          <span class="main-menu-stats">5 jobs</span></a></li>
+        <li><a class="main-menu-item-link" href="#forms">
+          <span class="main-menu-item-label"><span class="icon-dot icon-maroon"></span>BACKUP</span>
+          <span class="main-menu-stats">daily</span></a></li>
+      </ul>
+    </nav>
+
+    <section class="preview-section" id="dashboard">
+      <h1>Dashboard</h1>
+      <p class="section-note">Cards, stats, collapsible headers and the usage chart —
+        the components a dashboard shows first. Chart series, grid and labels read the
+        <code>--chart-*</code> variables.</p>
+      <div class="box-collapse-header">Server summary</div>
+      <div class="card-grid">
+        <div class="card">
+          <h2 class="card-title">Bandwidth</h2>
+          <div class="big-number">1.8 TB</div>
+          <div class="stats-item"><span>This month</span><strong>18%</strong></div>
+          <div class="stats-item"><span>Last month</span><strong>2.4 TB</strong></div>
+          <div class="stats-item"><span>Quota</span><strong>10 TB</strong></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Disk</h2>
+          <div class="big-number">84 GB</div>
+          <div class="stats-item"><span>Web</span><strong>41 GB</strong></div>
+          <div class="stats-item"><span>Mail</span><strong>12 GB</strong></div>
+          <div class="stats-item"><span>Databases</span><strong>31 GB</strong></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Usage chart</h2>
+          <svg viewBox="0 0 320 150" width="100%" height="150" role="img"
+               aria-label="Sample usage chart with three series">
+            <line class="chart-grid-line" x1="34" y1="20" x2="312" y2="20"/>
+            <line class="chart-grid-line" x1="34" y1="60" x2="312" y2="60"/>
+            <line class="chart-grid-line" x1="34" y1="100" x2="312" y2="100"/>
+            <text class="chart-label" x="0" y="24">100</text>
+            <text class="chart-label" x="8" y="64">50</text>
+            <text class="chart-label" x="16" y="104">0</text>
+            <text class="chart-label" x="34" y="122">Mon</text>
+            <text class="chart-label" x="150" y="122">Wed</text>
+            <text class="chart-label" x="282" y="122">Fri</text>
+            <polyline class="chart-line-1" fill="none" stroke-width="2.5"
+              points="34,92 90,70 146,78 202,44 258,52 312,30"/>
+            <polyline class="chart-line-2" fill="none" stroke-width="2.5"
+              points="34,104 90,96 146,84 202,88 258,66 312,72"/>
+            <polyline class="chart-line-3" fill="none" stroke-width="2.5"
+              points="34,98 90,104 146,94 202,100 258,90 312,96"/>
+          </svg>
+          <p class="hint">Series colors: <code>--chart-line-1/2/3-color</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section" id="list">
+      <h1>Web domains</h1>
+      <p class="section-note">Toolbar, units table and badges — the list view every
+        section of the panel shares. Row links use <code>--color-text-link</code>;
+        hover a row on a wide screen.</p>
+      <div class="toolbar">
+        <a class="button" href="#forms">+ Add Web Domain</a>
+        <span class="toolbar-sorting-menu">Sort: Domain ▾</span>
+        <span class="hint">3 domains</span>
+      </div>
+      <div class="units-table">
+        <div class="units-table-header">
+          <span class="units-table-heading-cell"><a href="#list">Domain</a></span>
+          <span class="units-table-heading-cell">IP address</span>
+          <span class="units-table-heading-cell">Disk</span>
+          <span class="units-table-heading-cell">Status</span>
+        </div>
+        <div class="units-table-row selected">
+          <span class="units-table-cell"><span class="icon-dot icon-blue"></span><a href="#list">example.com</a></span>
+          <span class="units-table-cell units-table-cell-hide-small">203.0.113.10</span>
+          <span class="units-table-cell units-table-cell-hide-small">41 GB</span>
+          <span class="units-table-cell"><span class="units-table-badge">letsencrypt</span></span>
+        </div>
+        <div class="units-table-row">
+          <span class="units-table-cell"><span class="icon-dot icon-teal"></span><a href="#list">shop.example.com</a></span>
+          <span class="units-table-cell units-table-cell-hide-small">203.0.113.10</span>
+          <span class="units-table-cell units-table-cell-hide-small">9 GB</span>
+          <span class="units-table-cell"><span class="units-table-badge">proxy</span></span>
+        </div>
+        <div class="units-table-row">
+          <span class="units-table-cell"><span class="icon-dot icon-red"></span><a href="#list">old.example.net</a></span>
+          <span class="units-table-cell units-table-cell-hide-small">203.0.113.11</span>
+          <span class="units-table-cell units-table-cell-hide-small">2 GB</span>
+          <span class="units-table-cell"><span class="units-table-badge">suspended</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section" id="forms">
+      <h1>Forms, buttons, tabs, alerts</h1>
+      <p class="section-note">Focus an input to see the focus ring; hover the danger
+        button. Alerts carry white text on the <code>--alert-*-color</code> variables.</p>
+
+      <div class="tabs" role="tablist" aria-label="Example tabs">
+        <a class="tabs-item" role="tab" aria-selected="true" href="#forms">Settings</a>
+        <a class="tabs-item" role="tab" aria-selected="false" href="#forms">Advanced</a>
+        <a class="tabs-item" role="tab" aria-selected="false" href="#forms">Logs</a>
+      </div>
+
+      <form class="form-grid" onsubmit="return false">
+        <div>
+          <label class="form-label" for="f-domain">Domain</label>
+          <input class="form-control" id="f-domain" value="example.com">
+          <p class="hint">The domain this account serves.</p>
+        </div>
+        <div>
+          <label class="form-label" for="f-template">Web template</label>
+          <select class="form-select" id="f-template">
+            <option>default</option>
+            <option>hosting</option>
+            <option>php-fpm</option>
+          </select>
+          <p class="hint">Templates come from your server configuration.</p>
+        </div>
+        <div>
+          <label class="form-label" for="f-disabled">Disabled field</label>
+          <input class="form-control" id="f-disabled" value="locked by admin" disabled>
+          <p class="hint">Disabled inputs stay readable, just quieter.</p>
+        </div>
+      </form>
+
+      <div class="button-row">
+        <button type="button" class="button">Save</button>
+        <button type="button" class="button button-secondary">Cancel</button>
+        <button type="button" class="button button-secondary button-danger">Delete</button>
+        <button type="button" class="button button-circle" aria-label="Add">+</button>
+      </div>
+
+      <div style="margin-top:22px">
+        <div class="alert alert-info">Info: a new panel version is available.</div>
+        <div class="alert alert-success">Success: changes have been saved.</div>
+        <div class="alert alert-danger">Danger: the backup failed — check disk space.</div>
+        <div class="inline-alert">Inline alert: this domain has no SSL certificate yet.</div>
+      </div>
+
+      <div class="modal" style="margin-top:22px" role="dialog" aria-labelledby="modal-title">
+        <h2 class="modal-title" id="modal-title">Confirm deletion</h2>
+        <p>Modals are surfaces too: background, radius and shadow come from the theme.</p>
+        <div class="button-row">
+          <button type="button" class="button button-secondary button-danger">Delete domain</button>
+          <button type="button" class="button button-secondary">Keep it</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section" id="login">
+      <h1>Login</h1>
+      <p class="section-note">The login / password-reset page: brand backdrop, card
+        form, your logo. Resize below 480px to see the single-column layout where
+        text sits directly on the backdrop.</p>
+      <div class="page-login">
+        <div class="login">
+          <img class="login-logo" src="../assets/logo.svg" alt="YOUR LOGO placeholder">
+          <h2 class="login-title">Welcome back</h2>
+          <form onsubmit="return false">
+            <div class="form-group">
+              <label class="form-label" for="l-user">Username</label>
+              <input class="form-control" id="l-user" autocomplete="username" value="admin">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="l-pass">Password</label>
+              <input class="form-control" id="l-pass" type="password" autocomplete="current-password" value="hunter2">
+            </div>
+            <button type="submit" class="button">Log in</button>
+          </form>
+          <div class="login-links">
+            <a class="login-form-link" href="#login">Forgot password?</a>
+            <a class="login-form-link" href="#login">Reset</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section" id="variables">
+      <h1>Theme variables</h1>
+      <p class="section-note">Live values of the color variables the loaded theme sets
+        on <code>:root</code>. Switch themes above and watch them change; edit
+        <code>themes/*.css</code> and reload to see your palette here.</p>
+      <div class="swatch-grid" id="swatches"></div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <span>YOUR-BRAND hosting</span>
+      <a class="app-footer-link" href="#dashboard">Dashboard</a>
+      <a class="app-footer-link" href="#list">Domains</a>
+      <a class="app-footer-link" href="#login">Log in</a>
+      <span class="spacer" style="flex:1"></span>
+      <span>Example theme preview — not a real panel</span>
+    </div>
+  </footer>
+</div>
+
+<script src="preview.js"></script>
+</body>
+</html>

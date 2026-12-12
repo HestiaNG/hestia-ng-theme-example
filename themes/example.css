@@ -1,0 +1,644 @@
+/*
+    Theme Name:  Example
+    Author:      YOUR NAME (YOUR-BRAND)
+    Website:     example.com
+*/
+
+/*
+ * Example theme for HestiaNG / HestiaCP — a generic, brand-neutral
+ * starting point. Copy this file, rename it, and replace every
+ * YOUR-BRAND value with your own palette.
+ *
+ * How theming works (read this first):
+ *   - The panel ALWAYS loads default.min.css first. A non-default
+ *     theme like this one is only an OVERRIDE LAYER loaded after it.
+ *   - So you never restyle the whole panel: you re-point the CSS
+ *     variables default.css already consumes (the :root block below)
+ *     and then override the handful of component classes whose shape
+ *     (not just color) you want to change.
+ *   - Anything you do not mention keeps its default.css styling.
+ *     Deleting a rule here is always safe — it just falls back.
+ *
+ * Install: copy to web/css/src/themes/example.css in your hestiacp
+ * fork, run the theme build (apps/panel: `pnpm theme:build`), commit
+ * the generated public/hestia/themes/example.min.css, then select
+ * "example" as the user theme. See README.md for the full walkthrough.
+ *
+ * Palette used here (generic slate / indigo / teal — replace freely):
+ *   background  slate-50   #f8fafc     surface     white     #ffffff
+ *   text        slate-800  #1e293b     heading     slate-900 #0f172a
+ *   primary     indigo-600 #4f46e5     link        indigo-700 #4338ca
+ *   accent      teal-700   #0f766e     border      slate-300 #cbd5e1
+ *
+ * Contrast (WCAG 2.x, computed — keep every text pair >= 4.5:1):
+ *   text on background        13.98:1    heading on background  17.06:1
+ *   link on background         7.55:1    link hover on bg        5.23:1
+ *   muted text on background   7.24:1    white on primary button 6.29:1
+ *   white on alert info        9.93:1    white on alert danger   6.47:1
+ *   white on alert success     7.13:1    white on top bar       11.42:1+
+ *   icon colors on white       5.02:1 or better (all eight)
+ * If you change a color, re-check its pair before shipping.
+ */
+
+/*
+ * The @import below is resolved at BUILD time, not in the browser.
+ * It pulls in Hestia's shared breakpoint definitions
+ * (web/css/src/media_queries.css) so this file can use the custom
+ * media queries --viewport-small (480px), --viewport-medium (768px)
+ * and --viewport-large (1024px). The path is relative to where this
+ * file lives once installed: web/css/src/themes/ -> ../media_queries.
+ * Keep the line exactly as-is in your fork; the local preview harness
+ * in this repo strips/expands it because there is no bundler here.
+ */
+@import url("../media_queries");
+
+:root {
+	/*
+	 * YOUR-BRAND tokens. This is the only block you must edit to
+	 * rebrand: every Hestia variable and component rule below routes
+	 * through these, so a palette swap is a one-place change.
+	 * (These --example-* names are ours, not Hestia's — rename the
+	 * prefix to your brand if you like, e.g. --acme-primary.)
+	 */
+	--example-primary: #4f46e5; /* YOUR-BRAND primary (buttons, focus) */
+	--example-primary-hover: #4338ca; /* YOUR-BRAND primary, hovered */
+	--example-accent: #0f766e; /* YOUR-BRAND accent (hover, highlights) */
+	--example-surface: #ffffff; /* cards, rows, inputs on the background */
+	--example-border: #cbd5e1; /* hairlines between surfaces */
+	--example-muted: #475569; /* secondary text: hints, stats, chart labels */
+	--example-radius: 0.5rem; /* YOUR-BRAND corner radius */
+	--example-radius-lg: 0.75rem; /* larger surfaces: cards, login, modal */
+	--example-shadow: 0 8px 24px rgb(15 23 42 / 12%);
+
+	/*
+	 * Hestia variables — the complete set default.css consumes.
+	 * Every theme should set all of them; anything omitted silently
+	 * keeps the default (blue-grey) value, which usually looks like
+	 * a bug next to your palette.
+	 */
+
+	/* Base font for the whole panel. Use a system stack (no webfont
+	   download, no FOUT) or name a font your fork actually ships —
+	   see "Fonts" in README.md before adding a @font-face. */
+	--font-family:
+		system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+		sans-serif;
+
+	/* Base corner radius. Buttons, inputs, badges and small surfaces
+	   derive from this; 0 = square/sharp brand, 999px = pill brand. */
+	--border-radius-base: var(--example-radius);
+
+	/* Colors */
+	--color-text: #1e293b; /* body text (13.98:1 on the background) */
+	--color-text-link: #4338ca; /* links (7.55:1) — YOUR-BRAND link */
+	--color-text-link-hover: var(--example-accent); /* hovered links (5.23:1) */
+	--color-text-heading: #0f172a; /* headings, labels (17.06:1) */
+	--color-background: #f8fafc; /* page background behind surfaces */
+
+	/* Alerts — white text sits on each of these, so each must hold
+	   >= 4.5:1 against white, not against the page background. */
+	--alert-border-color: transparent; /* border around alert boxes */
+	--alert-box-shadow: var(--example-shadow); /* alert drop shadow */
+	--alert-text-shadow: none; /* default.css embosses alert text; flat here */
+	--alert-info-color: #3730a3; /* info background (white on it: 9.93:1) */
+	--alert-danger-color: #b91c1c; /* danger background (6.47:1) */
+	--alert-success-color: #166534; /* success background (7.13:1) */
+
+	/* Icons — the eight hues Hestia assigns to object types (web,
+	   mail, db, dns, ...). Keep them mutually distinct so lists stay
+	   scannable; tint them toward your brand, don't collapse them
+	   into one color. All eight are >= 5.02:1 on white here. */
+	--icon-color-teal: #0f766e;
+	--icon-color-purple: #7e22ce;
+	--icon-color-maroon: #9f1239;
+	--icon-color-red: #b91c1c;
+	--icon-color-green: #15803d;
+	--icon-color-orange: #c2410c;
+	--icon-color-blue: #1d4ed8;
+	--icon-color-lightblue: #0369a1;
+
+	/* Top Bar — the fixed header strip. White text sits on it, so
+	   check contrast against the LIGHTEST stop of the gradient
+	   (11.42:1 here), not the darkest. A flat color works too:
+	   --top-bar-background: #0f172a; */
+	--top-bar-background: linear-gradient(
+		to right,
+		#0f172a,
+		#312e81
+	); /* YOUR-BRAND header gradient */
+	--top-bar-box-shadow: 0 4px 14px rgb(15 23 42 / 30%);
+	--top-bar-border-bottom: 3px solid var(--example-accent); /* brand rule */
+
+	/* Charts — dashboard usage graphs. Labels are text (>= 4.5:1);
+	   grid lines are decoration and should stay quiet. */
+	--chart-label-color: var(--example-muted); /* axis labels (7.24:1) */
+	--chart-grid-color: #e2e8f0; /* grid lines */
+	--chart-line-1-color: var(--example-primary); /* series 1 */
+	--chart-line-2-color: #0d9488; /* series 2 */
+	--chart-line-3-color: #b45309; /* series 3 */
+}
+
+/*
+ * Component overrides. The variables above recolor the panel; the
+ * rules below reshape the components a brand usually touches. Each
+ * block is independent — delete any block and that component falls
+ * back to its default.css shape with your colors. Nesting (&:hover)
+ * and the --viewport-* custom media queries are compiled by the
+ * theme bundler (lightningcss), same as the built-in themes.
+ */
+
+/* Top bar
+   ========================================================================== */
+
+/* Taller header than the 40px default; .app-header padding must
+   match, or page content slides under the fixed bar. */
+.top-bar {
+	height: 48px;
+}
+
+.app-header {
+	padding-top: 48px;
+}
+
+/* Disk/bandwidth usage readout in the header. */
+.top-bar-usage-inner {
+	color: #fff;
+	text-shadow: none;
+}
+
+/* Header nav links (user, notifications, logout...). */
+.top-bar-menu-link {
+	color: #fff;
+	text-shadow: none;
+
+	&:hover,
+	&:active,
+	&.active {
+		background: rgb(255 255 255 / 14%);
+		box-shadow: inset 0 -3px 0 var(--example-accent);
+	}
+}
+
+/* Logout is the one header link users hunt for — keep it plain
+   white and bold rather than a brand tint that may fail contrast
+   on the gradient's light end. */
+.top-bar-menu-link-logout {
+	color: #fff;
+	font-weight: 700;
+}
+
+/* Dropdown panel under the user menu. */
+.top-bar-menu-panel {
+	background-color: #0f172a;
+	border-radius: 0 0 var(--example-radius-lg) var(--example-radius-lg);
+}
+
+/* Notifications dropdown: a light surface over the page. */
+.top-bar-notifications-panel {
+	background-color: var(--example-surface);
+	border: 1px solid var(--example-border);
+	border-radius: 0 0 var(--example-radius-lg) var(--example-radius-lg);
+}
+
+.top-bar-notification-item {
+	color: var(--color-text);
+	border-bottom-color: var(--example-border);
+}
+
+/* Main menu
+   ========================================================================== */
+
+/* The section nav (WEB / DNS / MAIL / DB / ...) under the header. */
+.main-menu {
+	background-color: var(--example-surface);
+	border-bottom: 1px solid var(--example-border);
+}
+
+.main-menu-item-link {
+	&:hover {
+		background-color: color-mix(
+			in srgb,
+			var(--example-primary) 8%,
+			var(--example-surface)
+		);
+
+		& .main-menu-item-label {
+			color: var(--color-text-link);
+		}
+	}
+
+	&.active {
+		& .main-menu-item-label {
+			color: var(--color-text-link-hover);
+		}
+	}
+
+	/* On medium screens and up the menu is a horizontal strip, so
+	   the active/hover cue moves from a fill to an underline. */
+	@media (--viewport-medium) {
+		border-bottom-color: transparent;
+
+		&:hover {
+			background-color: transparent;
+			border-bottom-color: var(--example-primary);
+		}
+
+		&.active {
+			background-color: transparent;
+			border-bottom-color: var(--example-accent);
+		}
+	}
+}
+
+.main-menu-item-label {
+	color: var(--color-text-heading);
+
+	& .fas {
+		color: var(--example-primary);
+	}
+}
+
+/* Small counters under each menu item (e.g. "3 domains"). */
+.main-menu-stats {
+	color: var(--example-muted);
+}
+
+/* Toolbar
+   ========================================================================== */
+
+/* Action bar above lists (add button, search, sorting). */
+.toolbar {
+	background-color: var(--color-background);
+	border-top-color: var(--example-border);
+	border-bottom-color: var(--example-border);
+}
+
+.toolbar-sorting-menu {
+	background-color: var(--example-surface);
+	border-color: var(--example-border);
+	border-radius: var(--example-radius);
+}
+
+/* Units table (the object lists: domains, accounts, databases...)
+   ========================================================================== */
+
+/* Column header strip. White heading text on YOUR-BRAND dark. */
+.units-table-header {
+	background: #1e293b;
+	border-color: #1e293b;
+	box-shadow: none;
+}
+
+.units-table-heading-cell {
+	color: #fff;
+	font-weight: 600;
+
+	& a {
+		color: #fff;
+	}
+}
+
+/* One row per object. Rows are surfaces on the page background. */
+.units-table-row {
+	background-color: var(--example-surface);
+	border-color: var(--example-border);
+	border-radius: var(--example-radius-lg);
+
+	&.selected {
+		background-color: color-mix(
+			in srgb,
+			var(--example-primary) 6%,
+			var(--example-surface)
+		);
+		box-shadow: var(--example-shadow);
+	}
+
+	@media (--viewport-large) {
+		&:hover {
+			background-color: color-mix(
+				in srgb,
+				var(--example-primary) 4%,
+				var(--example-surface)
+			);
+			box-shadow: 0 2px 10px rgb(15 23 42 / 10%);
+		}
+	}
+}
+
+.units-table-cell {
+	& a {
+		color: var(--color-text-link);
+		font-weight: 600;
+
+		&:hover {
+			color: var(--color-text-link-hover);
+		}
+	}
+}
+
+/* Small status pills inside rows (e.g. "suspended", "letsencrypt").
+   Text/background pair here is 8.06:1 — check yours the same way. */
+.units-table-badge {
+	background-color: #e0e7ff;
+	color: #3730a3;
+	border-radius: 999px;
+	box-shadow: none;
+}
+
+/* Cards / stats / collapsible boxes
+   ========================================================================== */
+
+.card {
+	background-color: var(--example-surface);
+	border-color: var(--example-border);
+	border-radius: var(--example-radius-lg);
+	box-shadow: 0 2px 8px rgb(15 23 42 / 8%);
+}
+
+.card-title {
+	color: var(--color-text-heading);
+}
+
+/* Server-summary stat rows on the dashboard. */
+.stats-item {
+	border-bottom-color: var(--example-border);
+
+	@media (--viewport-large) {
+		&:hover {
+			box-shadow: var(--example-shadow);
+		}
+	}
+}
+
+/* Header of a collapsible settings box. */
+.box-collapse-header {
+	background: color-mix(
+		in srgb,
+		var(--example-primary) 5%,
+		var(--example-surface)
+	);
+	border-radius: var(--example-radius);
+}
+
+/* Forms
+   ========================================================================== */
+
+.form-control,
+.form-select {
+	background-color: var(--example-surface);
+	border: 1px solid var(--example-border);
+	color: var(--color-text);
+	border-radius: var(--example-radius);
+	box-shadow: none;
+
+	&:hover {
+		border-color: color-mix(
+			in srgb,
+			var(--example-primary) 45%,
+			var(--example-border)
+		);
+	}
+
+	/* A visible focus ring is an accessibility requirement, not a
+	   decoration — never remove it without replacing it. */
+	&:focus {
+		border-color: var(--example-primary);
+		box-shadow: 0 0 0 3px rgb(79 70 229 / 30%);
+		outline: none;
+	}
+}
+
+.form-control:disabled,
+.form-select:disabled {
+	background-color: var(--color-background);
+	color: var(--example-muted);
+	text-shadow: none;
+}
+
+.form-label {
+	color: var(--color-text-heading);
+	font-weight: 600;
+}
+
+/* Helper text under a field. Muted, but still >= 4.5:1. */
+.hint {
+	color: var(--example-muted);
+}
+
+/* Buttons
+   ========================================================================== */
+
+/* Primary action. White on YOUR-BRAND primary is 6.29:1 here;
+   if your brand color is light, put dark text on it instead and
+   check that pair. */
+.button {
+	color: #fff;
+	font-weight: 600;
+	text-shadow: none;
+	border: 1px solid var(--example-primary);
+	border-radius: var(--example-radius);
+	background: var(--example-primary);
+	box-shadow: 0 2px 6px rgb(79 70 229 / 35%);
+	padding: 5px 25px;
+
+	&:hover {
+		color: #fff;
+		text-shadow: none;
+		border-color: var(--example-primary-hover);
+		background: var(--example-primary-hover);
+		box-shadow: 0 3px 10px rgb(79 70 229 / 45%);
+	}
+
+	&:active {
+		color: #fff;
+		text-shadow: none;
+		border-color: var(--example-accent);
+		background: var(--example-accent);
+		box-shadow: none;
+	}
+
+	&:focus-visible {
+		outline: 3px solid rgb(79 70 229 / 55%);
+		outline-offset: 2px;
+	}
+}
+
+/* Secondary action: quiet surface button next to the primary. */
+.button-secondary {
+	color: var(--color-text-heading);
+	border-color: var(--example-border);
+	background: var(--example-surface);
+	box-shadow: none;
+
+	&:hover {
+		color: var(--color-text-link);
+		border-color: color-mix(
+			in srgb,
+			var(--example-primary) 45%,
+			var(--example-border)
+		);
+		background: color-mix(
+			in srgb,
+			var(--example-primary) 8%,
+			var(--example-surface)
+		);
+		box-shadow: none;
+	}
+
+	&:active {
+		color: var(--color-text-heading);
+		border-color: var(--example-primary);
+		background: color-mix(
+			in srgb,
+			var(--example-primary) 16%,
+			var(--example-surface)
+		);
+	}
+}
+
+/* Destructive action: neutral until hovered, then unmistakably red
+   (red text on the tint below is 5.30:1). */
+.button-danger {
+	&:hover {
+		background: #fee2e2;
+		color: #b91c1c;
+		text-shadow: none;
+		border-color: #b91c1c;
+	}
+
+	&:active {
+		background: #fecaca;
+		color: #991b1b;
+		text-shadow: none;
+		border-color: #991b1b;
+	}
+}
+
+/* Round icon buttons keep their shape regardless of brand radius. */
+.button-circle,
+.button-floating {
+	border-radius: 50%;
+}
+
+/* Tabs
+   ========================================================================== */
+
+.tabs-item {
+	color: var(--example-muted);
+
+	&:hover {
+		color: var(--color-text-link);
+	}
+
+	&[aria-selected="true"] {
+		color: var(--color-text-link-hover);
+		box-shadow: inset 0 -3px 0 var(--example-accent);
+	}
+}
+
+/* Login / password reset
+   ========================================================================== */
+
+/* Full-page brand backdrop behind the login form. YOUR-BRAND
+   gradient; the form itself becomes a card on small screens and
+   up (below), so text contrast is checked against the card, and
+   against this gradient only in the narrow single-column layout. */
+.page-login,
+.page-reset {
+	background:
+		radial-gradient(circle at 50% 30%, #312e81 0%, #0f172a 100%), #0f172a;
+}
+
+.login {
+	& .form-label {
+		color: #fff;
+	}
+
+	& .error {
+		color: #fff;
+		font-weight: 700;
+	}
+
+	@media (--viewport-small) {
+		background-color: var(--example-surface);
+		border-top: 6px solid var(--example-accent);
+		border-radius: var(--example-radius-lg);
+		box-shadow: var(--example-shadow);
+
+		& .form-label {
+			color: var(--color-text-heading);
+		}
+
+		& .error {
+			color: #b91c1c;
+		}
+	}
+}
+
+.login-title {
+	color: #fff;
+	font-weight: 700;
+
+	@media (--viewport-small) {
+		color: var(--color-text-heading);
+	}
+}
+
+/* "Forgot password?" and friends. White on the backdrop gradient
+   (11.42:1 at its lightest), link color once the card appears. */
+.login-form-link {
+	color: #fff;
+	text-decoration: underline;
+	font-weight: 600;
+
+	@media (--viewport-small) {
+		color: var(--color-text-link);
+
+		&:hover {
+			color: var(--color-text-link-hover);
+		}
+	}
+}
+
+/* Footer
+   ========================================================================== */
+
+.app-footer {
+	background: linear-gradient(#1e293b, #0f172a);
+	border-top: 3px solid var(--example-accent);
+	color: #fff;
+}
+
+.app-footer-link {
+	/* Light teal on the footer gradient: 9.89:1 at its lightest. */
+	color: #5eead4;
+	font-weight: 600;
+
+	&:hover {
+		color: #fff;
+		text-decoration: underline;
+	}
+}
+
+/* Alerts / modal
+   ========================================================================== */
+
+/* Alert colors themselves come from the --alert-*-color variables;
+   here we only soften the shape. */
+.alert {
+	border-radius: var(--example-radius-lg);
+}
+
+.inline-alert {
+	border-radius: var(--example-radius);
+}
+
+.modal {
+	background-color: var(--example-surface);
+	border-radius: var(--example-radius-lg);
+	box-shadow: var(--example-shadow);
+}
+
+.modal-title {
+	color: var(--color-text-heading);
+}

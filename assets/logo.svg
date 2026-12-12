@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" role="img" aria-labelledby="title desc">
+  <title id="title">YOUR LOGO placeholder</title>
+  <desc id="desc">Replace this file with your own logo. Keep the viewBox ratio close to your artwork, or adjust the width and height where the panel renders it.</desc>
+  <!--
+    YOUR-BRAND logo placeholder.
+    Replace the mark and the text with your own artwork.
+    Tips (see README.md "Logo and favicon"):
+      - SVG scales cleanly in the top bar and on the login page;
+        keep the file small and self-contained (no external fonts —
+        convert text to outlines, or use a generic font-family).
+      - Design it to read on BOTH the dark top bar and the light
+        login card, or ship a light/dark pair and swap per theme.
+      - The mark below uses the example palette: indigo #4f46e5
+        with a teal #0f766e accent. Recolor to YOUR-BRAND.
+  -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#4f46e5"/>
+  <path d="M18 44V20h7v9h14v-9h7v24h-7v-9H25v9z" fill="#ffffff"/>
+  <rect x="18" y="48" width="28" height="4" rx="2" fill="#5eead4"/>
+  <text x="76" y="32" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="21" font-weight="700" fill="#0f172a">YOUR LOGO</text>
+  <text x="77" y="50" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" letter-spacing="2.5" fill="#475569">YOUR-BRAND</text>
+</svg>
