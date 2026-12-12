@@ -1,1 +1,32 @@
-{"description":"Generic example theme for HestiaNG / HestiaCP: light + dark override layers, logo placeholder, and a zero-dependency preview harness.","engines":{"node":">=18"},"license":"MIT","name":"hestia-ng-theme-example","packageManager":"pnpm@12.29.0","private":true,"scripts":{"dev":"node scripts/serve.mjs","preview":"node scripts/serve.mjs"},"version":"0.1.0"}
+{
+  "bugs": {
+    "url": "https://github.com/HestiaNG/hestia-ng-theme-example/issues"
+  },
+  "description": "Generic example theme for HestiaNG / HestiaCP: light + dark override layers, logo placeholder, and a zero-dependency preview harness.",
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://dev.webhosting.coop/hestia/theming",
+  "keywords": [
+    "hestia",
+    "hestiacp",
+    "hestia-ng",
+    "theme",
+    "css"
+  ],
+  "license": "MIT",
+  "name": "hestia-ng-theme-example",
+  "packageManager": "pnpm@12.29.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HestiaNG/hestia-ng-theme-example.git"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test": "node scripts/smoke.mjs"
+  },
+  "version": "0.1.0"
+}
