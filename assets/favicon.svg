@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">YOUR-BRAND favicon placeholder</title>
+  <!--
+    YOUR-BRAND favicon placeholder: the logo mark on its own.
+    Favicons render at 16-32px, so use a bold single mark, no text.
+    See README.md "Logo and favicon" for how to wire this into a
+    hestiacp fork (and when you also need .ico/.png fallbacks).
+  -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#4f46e5"/>
+  <path d="M18 44V20h7v9h14v-9h7v24h-7v-9H25v9z" fill="#ffffff"/>
+  <rect x="18" y="48" width="28" height="4" rx="2" fill="#5eead4"/>
+</svg>
